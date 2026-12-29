@@ -47,7 +47,7 @@ CLASS ltd_all IMPLEMENTATION.
   ENDMETHOD.
   METHOD zif_aib_tool~get_definition.
     IF mode = `def`.
-      RAISE EXCEPTION NEW zcx_aib_tool( message = `View missing` ).
+      RAISE EXCEPTION TYPE zcx_aib_tool EXPORTING message = `View missing`.
     ENDIF.
     result-activity = activity.
     result-input_schema = `{}`.
@@ -56,9 +56,9 @@ CLASS ltd_all IMPLEMENTATION.
     me->trace = trace && `X`.
     CASE mode.
       WHEN `business`.
-        RAISE EXCEPTION NEW zcx_aib_tool( message = `Filter missing` ).
+        RAISE EXCEPTION TYPE zcx_aib_tool EXPORTING message = `Filter missing`.
       WHEN `crash`.
-        RAISE EXCEPTION NEW cx_sy_zerodivide( ).
+        RAISE EXCEPTION TYPE cx_sy_zerodivide.
       WHEN `big`.
         result-json = repeat( val = `x` occ = 200001 ).
       WHEN OTHERS.

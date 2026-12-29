@@ -98,10 +98,23 @@ Checked on ABAP Platform 2023, with one user:
 
 Still open:
 
-- whether the DCL also applies in the dynamic `SELECT` of the view handler, and the check of `ZAIB_TOOL` for a user without it
+- whether the DCL also applies in the dynamic `SELECT` of the view handler. `ltcl_access_control` in `ZCL_AIB_PILOT_SETUP` tests this with simulated role authorizations, but has **not been run in a system yet**
+- the check of `ZAIB_TOOL` for a user without it
 - a real MCP client and version 2026-07-28 against the SAP system
 - the origin comparison behind a reverse proxy
 - the audit rows in `ZAIB_AUDIT`, and with them `COMMIT WORK` and `ROLLBACK WORK` in the HTTP handler under ABAP Cloud
+
+## Development
+
+Needs Node.js 24, no SAP system:
+
+```
+npm ci
+npm run lint   # ABAP Cloud, then the shared layers against 7.40 SP08
+npm run unit   # ABAP Unit tests, transpiled to JavaScript, with SQLite
+```
+
+GitHub Actions runs both on every push. Access control, client handling and real authorizations can only be tested in the system, so the tests in `ZAIB_PILOT_DEMO` are left out here.
 
 ## Sales order example
 
