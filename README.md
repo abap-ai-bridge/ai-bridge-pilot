@@ -2,7 +2,7 @@
 
 One read-only tool that runs through all layers of an MCP server inside the ABAP stack. It targets ABAP Platform 2023 (7.58) with ABAP Cloud and MCP protocol version 2026-07-28. Older clients connect through `initialize` (2025-11-25, 2025-06-18).
 
-**Status:** draft, not yet activated in any SAP system. See below for what has been checked.
+**Status:** draft. Installed on one ABAP Platform 2023 system, the acceptance test there is still open. See below for what has been checked.
 
 ## What the pilot shows
 
@@ -29,10 +29,10 @@ Deliberately left out: writing tools, approval per agent, rate limits, user conf
 
 You need the [abapgit-installation-kit](https://github.com/brandeis-consulting/abapgit-installation-kit) with the developer version of abapGit. According to its README the kit is tested on ABAP Platform 2025, **not on 7.58**. So do a test run first.
 
-1. Create a root package with language version *ABAP for Cloud Development*.
+1. Create a root package with language version *ABAP for Cloud Development*, for example `ZAIB`. It must be the package **above** `ZAIB_PILOT`, not `ZAIB_PILOT` itself: the kit creates that one and stops if it is entered as root package.
 2. In report `ZAIK_INSTALL_AND_REPAIR` enter `https://github.com/abap-ai-bridge/ai-bridge-pilot` as entry repository, do a test run, then the real run with "Run all steps". A private repository needs the one-time [setup](https://github.com/brandeis-consulting/abapgit-installation-kit/blob/main/docs/private-repositories.md) first.
 3. The kit creates package `ZAIB_PILOT` and then starts `ZCL_AIB_PILOT_SETUP`. The class writes configuration and demo data. It can run as often as you like, also in ADT with F9.
-4. **Create the HTTP service manually:** in ADT, package `ZAIB_PILOT_CLOUD`, create HTTP service `ZAIB_MCP` with handler class `ZCL_AIB_HTTP`. Then add it to the repository with abapGit, so the next system does not need this step. A handwritten file would have been a guess, that is why it is missing.
+4. **Create the HTTP service manually:** in ADT, package `ZAIB_PILOT_CLOUD`, create HTTP service `ZAIB_MCP` with handler class `ZCL_AIB_HTTP` and activate it. On-premise also press **Publish Locally** in the ADT editor of the service. Until then `SICF` has no node `/sap/bc/http/sap/zaib_mcp` and calls end with `403 Service cannot be reached`. If the 403 stays after publishing, activate the node in `SICF`. Then add the service to the repository with abapGit, so the next system does not need this step. A handwritten file would have been a guess, that is why it is missing.
 5. Create roles:
 
 | User | `ZAIB_TOOL` (`ZAIB_TSET` / `ZAIB_TNAM` / `ACTVT`) | `ZAIB_DEMO` (`ZAIB_VKORG` / `ACTVT`) |
