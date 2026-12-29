@@ -2,7 +2,7 @@
 
 One read-only tool that runs through all layers of an MCP server inside the ABAP stack. It targets ABAP Platform 2023 (7.58) with ABAP Cloud and MCP protocol version 2026-07-28. Older clients connect through `initialize` (2025-11-25, 2025-06-18).
 
-**Status:** draft. Installed on one ABAP Platform 2023 system, the acceptance test there is still open. See below for what has been checked.
+**Status:** draft. Installed on one ABAP Platform 2023 system, a first tool call over HTTP works there. The acceptance test with three users is still open. See below for what has been checked.
 
 ## What the pilot shows
 
@@ -32,7 +32,7 @@ You need the [abapgit-installation-kit](https://github.com/brandeis-consulting/a
 1. Create a root package with language version *ABAP for Cloud Development*, for example `ZAIB`. It must be the package **above** `ZAIB_PILOT`, not `ZAIB_PILOT` itself: the kit creates that one and stops if it is entered as root package.
 2. In report `ZAIK_INSTALL_AND_REPAIR` enter `https://github.com/abap-ai-bridge/ai-bridge-pilot` as entry repository, do a test run, then the real run with "Run all steps". A private repository needs the one-time [setup](https://github.com/brandeis-consulting/abapgit-installation-kit/blob/main/docs/private-repositories.md) first.
 3. The kit creates package `ZAIB_PILOT` and then starts `ZCL_AIB_PILOT_SETUP`. The class writes configuration and demo data. It can run as often as you like, also in ADT with F9.
-4. **Create the HTTP service manually:** in ADT, package `ZAIB_PILOT_CLOUD`, create HTTP service `ZAIB_MCP` with handler class `ZCL_AIB_HTTP` and activate it. On-premise also press **Publish Locally** in the ADT editor of the service. The button gives no feedback, and `SICF` never shows a node for the service: the generic handler of `/sap/bc/http` finds it by name. If calls still end with `403 Service cannot be reached`, enable the service in transaction `UCON_HTTP_SERVICES`, then check that the nodes `/sap/bc/http` and, if it exists, `/sap/bc/http/sap` are active in `SICF`. Then add the service to the repository with abapGit, so the next system does not need this step. A handwritten file would have been a guess, that is why it is missing.
+4. **Create the HTTP service manually:** in ADT, package `ZAIB_PILOT_CLOUD`, create HTTP service `ZAIB_MCP` with handler class `ZCL_AIB_HTTP` and activate it. On-premise also press **Publish Locally** in the ADT editor of the service. The button gives no feedback and stays visible, ADT does not show whether the service is enabled. Table `UCONHTTPSERVACT` tells: it needs an entry `ZAIB_MCP` with `ACTIVE` set. And `SICF` never shows a node for the service: the generic handler of `/sap/bc/http` finds it by name. If calls still end with `403 Service cannot be reached`, enable the service in transaction `UCON_HTTP_SERVICES`, then check that the nodes `/sap/bc/http` and, if it exists, `/sap/bc/http/sap` are active in `SICF`. Then add the service to the repository with abapGit, so the next system does not need this step. A handwritten file would have been a guess, that is why it is missing.
 5. Create roles:
 
 | User | `ZAIB_TOOL` (`ZAIB_TSET` / `ZAIB_TNAM` / `ACTVT`) | `ZAIB_DEMO` (`ZAIB_VKORG` / `ACTVT`) |
@@ -89,13 +89,19 @@ Checked outside SAP (abaplint, transpiler on Node.js with SQLite):
 - calls over HTTP with the official MCP client 2.6.0 in both protocol versions
 - `test/acceptance.py` completely green. Filtering by sales organization and the JPY conversion were **simulated** there, so they are not proven
 
-Only the SAP system will show:
+Checked on ABAP Platform 2023, with one user:
 
-- activation and abapGit import, above all authorization objects and fields
-- whether the DCL also applies in the dynamic `SELECT` of the view handler
-- `curr_to_decfloat_amount` including the cast in the view
-- `~path_info` for the access point in the path, the CSRF check and the origin comparison behind a reverse proxy
-- `COMMIT WORK` and `ROLLBACK WORK` in the HTTP handler under ABAP Cloud
+- import with the installation kit, syntax check without errors, unit tests green
+- `tools/call` over HTTP with version 2025-11-25 returns the demo orders, so the access point in the path arrives
+- the JPY amount is 120000, so `curr_to_decfloat_amount` and the cast in the view work
+- a `POST` with Basic authentication needs no CSRF token
+
+Still open:
+
+- whether the DCL also applies in the dynamic `SELECT` of the view handler, and the check of `ZAIB_TOOL` for a user without it
+- a real MCP client and version 2026-07-28 against the SAP system
+- the origin comparison behind a reverse proxy
+- the audit rows in `ZAIB_AUDIT`, and with them `COMMIT WORK` and `ROLLBACK WORK` in the HTTP handler under ABAP Cloud
 
 ## Sales order example
 
