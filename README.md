@@ -95,10 +95,10 @@ Checked on ABAP Platform 2023, with one user:
 - `tools/call` over HTTP with version 2025-11-25 returns the demo orders, so the access point in the path arrives
 - the JPY amount is 120000, so `curr_to_decfloat_amount` and the cast in the view work
 - a `POST` with Basic authentication needs no CSRF token
+- the DCL also filters in the dynamic `SELECT` of the view handler. `ZCL_AIB_DEMO_ACCESS_TEST` proves it with simulated role authorizations: one sales organization, the other one, none, wrong activity
 
 Still open:
 
-- whether the DCL also applies in the dynamic `SELECT` of the view handler. `ltcl_access_control` in `ZCL_AIB_PILOT_SETUP` tests this with simulated role authorizations, but has **not been run in a system yet**
 - the check of `ZAIB_TOOL` for a user without it
 - a real MCP client and version 2026-07-28 against the SAP system
 - the origin comparison behind a reverse proxy

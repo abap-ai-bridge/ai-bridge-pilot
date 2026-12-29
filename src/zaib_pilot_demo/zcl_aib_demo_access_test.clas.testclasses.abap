@@ -1,6 +1,3 @@
-"! Proves that the DCL filters in the dynamic SELECT of ZCL_AIB_TOOL_VIEW.
-"! Runs only in the system. Orders, configuration and role authorizations are test doubles,
-"! so neither database rows nor PFCG roles of the current user play a part.
 CLASS ltcl_access_control DEFINITION FOR TESTING RISK LEVEL HARMLESS DURATION SHORT FINAL.
   PRIVATE SECTION.
     CLASS-DATA cds_environment TYPE REF TO if_cds_test_environment.
@@ -40,13 +37,14 @@ CLASS ltcl_access_control IMPLEMENTATION.
     cds_environment->clear_doubles( ).
     cds_environment->get_access_control_double( )->disable_access_control( ).
     sql_environment->clear_doubles( ).
-    NEW zcl_aib_pilot_setup( )->write_config( ).
     " A sold-to party that the demo data does not have: real rows cannot make a test green
     orders = VALUE #( sold_to_party = '0000000099' order_date = '20261201' net_amount = '10.00' currency = 'EUR'
       ( sales_order = '0000000901' sales_org = '1000' )
       ( sales_order = '0000000902' sales_org = '1000' )
       ( sales_order = '0000000903' sales_org = '2000' ) ).
     cds_environment->insert_test_data( orders ).
+    " Only now: rows written to the SQL doubles before the call above are gone after it
+    NEW zcl_aib_pilot_setup( )->write_config( ).
   ENDMETHOD.
   METHOD teardown.
     cds_environment->get_access_control_double( )->disable_access_control( ).
