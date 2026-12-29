@@ -1,0 +1,6 @@
+@EndUserText.label: 'AI Bridge Pilot: Demo Orders'
+@MappingRole: true
+define role ZC_AIB_DEMOORDER {
+  grant select on ZC_AIB_DemoOrder
+    where ( SalesOrganization ) = aspect pfcg_auth( ZAIB_DEMO, ZAIB_VKORG, ACTVT = '03' );
+}

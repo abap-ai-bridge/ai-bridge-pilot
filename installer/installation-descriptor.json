@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "version": "0.1.0",
+  "rootLanguageVersion": "AC",
+  "repositories": [
+    {
+      "name": "Pilot",
+      "url": "https://github.com/abap-ai-bridge/ai-bridge-pilot",
+      "package": "ZAIB_PILOT",
+      "optional": false,
+      "dependsOn": [],
+      "initClass": "ZCL_AIB_PILOT_SETUP",
+      "description": "ABAP AI Bridge: pilot with demo data"
+    }
+  ]
+}

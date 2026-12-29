@@ -1,0 +1,20 @@
+{
+  "global": { "files": "/src/**/*.*" },
+  "dependencies": [
+    { "url": "https://github.com/open-abap/open-abap-core", "folder": "/deps", "files": "/src/**/*.*" }
+  ],
+  "syntax": { "version": "Cloud", "errorNamespace": "^(Z|LCL_|LTCL_|LTD_)" },
+  "rules": {
+    "parser_error": true,
+    "check_syntax": true,
+    "unknown_types": true,
+    "cloud_types": true,
+    "xml_consistency": true,
+    "cds_parser_error": true,
+    "unused_variables": true,
+    "uncaught_exception": true,
+    "sql_escape_host_variables": true,
+    "obsolete_statement": true,
+    "line_length": { "length": 130 }
+  }
+}

@@ -1,0 +1,13 @@
+"! LUW of the HTTP entry point
+CLASS zcl_aib_tx DEFINITION PUBLIC FINAL CREATE PUBLIC.
+  PUBLIC SECTION.
+    INTERFACES zif_aib_tx.
+ENDCLASS.
+CLASS zcl_aib_tx IMPLEMENTATION.
+  METHOD zif_aib_tx~save_log.
+    COMMIT WORK.
+  ENDMETHOD.
+  METHOD zif_aib_tx~discard.
+    ROLLBACK WORK.
+  ENDMETHOD.
+ENDCLASS.

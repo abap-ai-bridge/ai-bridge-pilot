@@ -1,0 +1,8 @@
+@EndUserText.label: 'AI Bridge Pilot: Sales Orders'
+@MappingRole: true
+define role ZC_AIB_SALESORDER {
+  grant select on ZC_AIB_SalesOrder
+    where ( SalesOrganization, DistributionChannel, OrganizationDivision )
+            = aspect pfcg_auth( V_VBAK_VKO, VKORG, VTWEG, SPART, ACTVT = '03' )
+      and ( SalesOrderType ) = aspect pfcg_auth( V_VBAK_AAT, AUART, ACTVT = '03' );
+}
