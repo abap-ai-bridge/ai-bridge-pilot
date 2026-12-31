@@ -2,7 +2,9 @@
 
 One read-only tool that runs through all layers of an MCP server inside the ABAP stack. It targets ABAP Platform 2023 (7.58) with ABAP Cloud and MCP protocol version 2026-07-28. Older clients connect through `initialize` (2025-11-25, 2025-06-18).
 
-**Status:** draft. Installed on one ABAP Platform 2023 system, a first tool call over HTTP works there. The acceptance test with three users is still open. See below for what has been checked.
+> **Replaced, do not install.** The pilot has done its job. The code lives on in [ai-bridge-base](https://github.com/abap-ai-bridge/ai-bridge-base) and [ai-bridge-mcp](https://github.com/abap-ai-bridge/ai-bridge-mcp), which use the same object names and cannot be installed next to it. The acceptance test with three users was done there and passed in December 2026. Everything below describes the state of 29 December 2026.
+
+**Status:** finished prototype. Installed on one ABAP Platform 2023 system, a tool call over HTTP worked there. The acceptance test with three users was not done with the pilot. See below for what has been checked.
 
 ## What the pilot shows
 
